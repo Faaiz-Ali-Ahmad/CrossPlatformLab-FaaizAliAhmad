@@ -1,0 +1,51 @@
+
+name: Multi-OS Testing - Faaiz
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  test-ubuntu:
+    name: test-ubuntu
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print start message
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS info (Ubuntu)
+        run: |
+          uname -a
+          echo "Runner OS: $RUNNER_OS"
+
+      - name: Create ubuntu test file
+        run: echo "Ubuntu test by Faaiz" > test-ubuntu.txt
+
+      - name: Display ubuntu test file
+        run: cat test-ubuntu.txt
+
+      - name: Print completion message
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    name: test-windows
+    runs-on: windows-latest
+    steps:
+      - name: Print start message
+        run: echo "Testing on Windows..."
+
+      - name: Display OS info (Windows)
+        run: |
+          systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
+          echo "Runner OS: $env:RUNNER_OS"
+
+      - name: Create windows test file
+        run: |
+          "Windows test by Faaiz" | Out-File -FilePath test-windows.txt
+
+      - name: Display windows test file
+        run: Get-Content test-windows.txt
+
+      - name: Print completion message
+        run: echo "Windows tests completed"
